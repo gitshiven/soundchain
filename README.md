@@ -1,5 +1,4 @@
-```bash
-cat > /workspaces/codespaces-blank/soundchain/README.md << 'EOF'
+
 <div align="center">
   <img src="app/public/soundchain-wordmark.svg" alt="SoundChain" height="60" />
   
@@ -170,7 +169,6 @@ Solo build · 4 weeks · Shipped to production
   <sub>Built on Solana</sub>
 </div>
 EOF
-```
 ```
 
 🔥
