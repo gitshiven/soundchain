@@ -168,7 +168,3 @@ Solo build · 4 weeks · Shipped to production
 <div align="center">
   <sub>Built on Solana</sub>
 </div>
-EOF
-```
-
-🔥
