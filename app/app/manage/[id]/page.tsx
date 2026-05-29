@@ -209,6 +209,7 @@ export default function ManageChallenge({ params }: { params: Promise<{ id: stri
       await connection.confirmTransaction(signature, 'confirmed');
 
       setStatus('saving');
+      await new Promise(r => setTimeout(r, 1500));
       await supabase.from('submissions').update({ is_winner: true }).eq('id', selectedId);
       await supabase.from('challenges').update({ is_open: false, winner_wallet: winner.producer_wallet }).eq('id', challenge.id);
       setTxSig(signature);
