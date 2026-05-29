@@ -148,7 +148,7 @@ export default function ManageChallenge({ params }: { params: Promise<{ id: stri
         try {
           const provider = new anchor.AnchorProvider(
             connection,
-            { publicKey, signTransaction: async (tx) => tx, signAllTransactions: async (txs) => txs } as any,
+            { publicKey, signTransaction: async (tx: any) => tx, signAllTransactions: async (txs: any) => txs } as any,
             { commitment: 'confirmed' }
           );
 
