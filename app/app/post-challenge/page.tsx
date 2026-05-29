@@ -266,25 +266,30 @@ export default function PostChallenge() {
       // STEP 1 — Upload to IPFS
       setStatus('uploading');
       const cid = await uploadAudio(file);
-
-      // STEP 2 — Send SOL via Phantom
+      // STEP 2 — Create on-chain escrow account
       setStatus('signing');
       const bountyLamports = Math.floor(parseFloat(bounty) * LAMPORTS_PER_SOL);
+      const { Keypair } = await import('@solana/web3.js');
+      const challengeKeypair = Keypair.generate();
+      const space = 8 + 32 + 4 + 100 + 4 + 200 + 8 + 1 + 33;
+      const rentExempt = await connection.getMinimumBalanceForRentExemption(space);
       const transaction = new Transaction().add(
-        SystemProgram.transfer({
+        SystemProgram.createAccount({
           fromPubkey: publicKey,
-          toPubkey: PLATFORM_WALLET,
-          lamports: bountyLamports,
+          newAccountPubkey: challengeKeypair.publicKey,
+          lamports: bountyLamports + rentExempt,
+          space: space,
+          programId: new PublicKey('Bnuq1snxvTd8oMVx1Spf588QoPUJmGxME5yYURawssmu'),
         })
       );
       const { blockhash } = await connection.getLatestBlockhash();
       transaction.recentBlockhash = blockhash;
       transaction.feePayer = publicKey;
+      transaction.partialSign(challengeKeypair);
       setStatus('confirming');
       const signature = await sendTransaction(transaction, connection);
       await connection.confirmTransaction(signature, 'confirmed');
-
-      // STEP 3 — Save to Supabase
+      // STEP 3 — Save to Supabase with challenge account address
       setStatus('saving' as any);
       const { error } = await supabase.from('challenges').insert({
         title: title.trim(),
@@ -293,10 +298,9 @@ export default function PostChallenge() {
         composer_wallet: publicKey.toString(),
         audio_cid: cid,
         is_open: true,
-        on_chain_address: signature,
+        on_chain_address: challengeKeypair.publicKey.toString(),
       });
       if (error) throw new Error(error.message);
-
       setTxSig(signature);
       setStatus('done');
 
