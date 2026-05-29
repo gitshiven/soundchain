@@ -152,7 +152,7 @@ export default function ManageChallenge({ params }: { params: Promise<{ id: stri
             { commitment: 'confirmed' }
           );
 
-          const program = new anchor.Program(IDL as any, PROGRAM_ID, provider);
+          const program = new anchor.Program(IDL as any, provider);
           const challengePubkey = new PublicKey(challenge.on_chain_address);
           const producerPubkey = new PublicKey(winner.producer_wallet);
 
