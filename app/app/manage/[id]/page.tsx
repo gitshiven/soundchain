@@ -142,6 +142,7 @@ export default function ManageChallenge({ params }: { params: Promise<{ id: stri
 
     try {
       setStatus('signing');
+      await new Promise(r => setTimeout(r, 100)); // flush render
 
       // Try smart contract first if on_chain_address exists
       if (challenge.on_chain_address) {
@@ -273,7 +274,7 @@ export default function ManageChallenge({ params }: { params: Promise<{ id: stri
 
       {(status === 'signing' || status === 'confirming' || status === 'saving') && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 9998, background: 'rgba(8,8,8,0.85)', backdropFilter: 'blur(8px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '24px' }}>
-          <video autoPlay loop muted playsInline style={{ width: '120px', height: '120px', objectFit: 'cover', borderRadius: '50%' }}>
+          <video autoPlay loop muted playsInline onCanPlay={e => (e.target as HTMLVideoElement).play()} style={{ width: '120px', height: '120px', objectFit: 'cover', borderRadius: '50%' }}>
             <source src="/gold-coin.mp4" type="video/mp4" />
           </video>
           <div style={{ textAlign: 'center' }}>
