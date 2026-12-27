@@ -22,7 +22,7 @@
 
 ## What is SoundChain?
 
-SoundChain is a trustless music collaboration protocol built on Solana. It solves a **$20B+ problem** — producers and composers have no way to collaborate without middlemen, contracts, or trust.
+SoundChain is a trustless music collaboration protocol built on Solana. It solves a **$20B+ problem**; producers and composers have no way to collaborate without middlemen, contracts, or trust.
 
 Labels take 80% of royalties. Payments are delayed by months. Disputes are endless.
 
@@ -38,10 +38,10 @@ Composer posts challenge → SOL bounty locked → Producers compete
 → 70% Producer · 20% Platform · 10% Composer
 ```
 
-1. **Composer** posts a challenge — uploads their track idea, sets a SOL bounty
-2. **Producers** browse THE VAULT and submit their remixes — stored permanently on IPFS
+1. **Composer** posts a challenge —> uploads their track idea, sets a SOL bounty
+2. **Producers** browse THE VAULT and submit their remixes —> stored permanently on IPFS
 3. **Composer** listens, selects a winner — Phantom opens, transaction fires
-4. **Royalties split automatically** — no middlemen, no disputes, no trust required
+4. **Royalties split automatically** —> no middlemen, no disputes, no trust required
 
 ---
 
@@ -54,7 +54,7 @@ Composer posts challenge → SOL bounty locked → Producers compete
 | Wallet | Phantom Wallet Adapter |
 | Database | Supabase (Postgres + RLS) |
 | Storage | Pinata IPFS |
-| AI Assets | Higgsfield AI |
+| Assets | Higgsfield AI |
 | Deployment | Vercel |
 
 ---
@@ -155,13 +155,6 @@ soundchain/
 | 🎵 Producer (winner) | 70% |
 | 🔗 Platform | 20% |
 | 🎹 Composer | 10% |
-
----
-
-## Built For
-
-**Colosseum Frontier Hackathon 2026**  
-Solo build · 4 weeks · Shipped to production
 
 ---
 
