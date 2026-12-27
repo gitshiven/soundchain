@@ -40,7 +40,8 @@ Composer posts challenge → SOL bounty locked → Producers compete
 
 1. **Composer** posts a challenge —> uploads their track idea, sets a SOL bounty
 2. **Producers** browse THE VAULT and submit their remixes —> stored permanently on IPFS
-3. **Composer** listens, selects a winner —> Phantom opens, transaction fires
+3. **Composer** listens, selects a winner
+—> Phantom opens, transaction fires
 4. **Royalties split automatically** —> no middlemen, no disputes, no trust required
 
 ---
